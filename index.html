@@ -426,21 +426,7 @@ body::before{
 }
 
 /* Rating chip */
-.rating-chip{
-  display:inline-flex;align-items:center;gap:14px;
-  background:#fff;border:1px solid var(--sand);
-  border-radius:8px;padding:14px 18px;width:fit-content;
-  box-shadow:3px 3px 0 var(--sand);
-}
-.stars i{color:var(--gold);font-size:13px}
-.rating-chip strong{
-  font-family:var(--font-disp);font-size:20px;
-  font-weight:700;color:var(--ink);
-}
-.rating-chip span{
-  font-family:var(--font-mono);font-size:10px;
-  color:var(--ink-60);letter-spacing:.5px;display:block;margin-top:1px;
-}
+
 
 /* CTA buttons */
 .hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px}
@@ -584,76 +570,97 @@ body::before{
 /* ═══ FLEET ═══ */
 .fleet-sec{background:var(--cream)}
 .fleet-hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:52px;gap:24px;flex-wrap:wrap}
-.fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.fleet-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 
+/* CAB-TARIFF STYLE CARD */
 .fleet-card{
   background:#fff;border-radius:var(--radius-lg);overflow:hidden;
   border:1px solid var(--sand);
+  box-shadow:var(--shadow-sm);
   transition:transform .3s,box-shadow .3s;
   position:relative;
 }
-.fleet-card::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:4px;
-  background:linear-gradient(90deg,var(--brand),var(--gold));
-  transform:scaleX(0);transform-origin:left;transition:transform .35s;z-index:2;
-}
-.fleet-card:hover::before{transform:scaleX(1)}
 .fleet-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
 
 .fleet-img-wrap{
-  position:relative;overflow:hidden;
-  background:linear-gradient(135deg,#f5ede0,#ede3d5);
-  display:flex;align-items:center;justify-content:center;
-  padding:32px 24px 24px;min-height:210px;
+  position:relative;overflow:hidden;height:220px;background:#e8e0d5;
 }
 .fleet-car-img{
-  width:100%;max-height:170px;object-fit:contain;
-  filter:drop-shadow(0 10px 22px rgba(26,18,10,.2));
+  width:100%;height:100%;object-fit:cover;display:block;
   transition:transform .5s;
 }
-.fleet-card:hover .fleet-car-img{transform:scale(1.05) translateX(5px)}
+.fleet-card:hover .fleet-car-img{transform:scale(1.05)}
 
 .fleet-tag{
   position:absolute;top:14px;left:14px;
-  background:var(--ink);color:#fff;
+  background:var(--brand);color:#fff;
   font-family:var(--font-mono);font-size:9px;font-weight:700;
   letter-spacing:1.5px;text-transform:uppercase;
-  padding:4px 10px;border-radius:4px;
+  padding:5px 12px;border-radius:20px;
+  box-shadow:0 2px 8px rgba(184,58,16,.35);
 }
 .fleet-pop{
   position:absolute;top:14px;right:14px;
-  background:var(--brand);color:#fff;
+  background:var(--gold);color:var(--ink);
   font-family:var(--font-mono);font-size:9px;font-weight:700;
-  letter-spacing:1px;padding:4px 10px;border-radius:4px;
+  letter-spacing:1px;padding:5px 12px;border-radius:20px;
 }
 
-.fleet-body{padding:22px 24px}
-.fleet-name{font-family:var(--font-disp);font-size:22px;font-weight:700;color:var(--ink);margin-bottom:3px}
-.fleet-sub{font-family:var(--font-mono);font-size:10px;color:var(--ink-60);letter-spacing:.5px;margin-bottom:16px}
-.fleet-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.fleet-body{padding:0}
+.fleet-name-row{padding:16px 20px 0;display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.fleet-name{font-family:var(--font-disp);font-size:20px;font-weight:700;color:var(--ink)}
+.fleet-sub{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-60);letter-spacing:.5px;padding:4px 20px 12px;border-bottom:1px solid var(--cream-d)}
+
+.fleet-specs{
+  display:flex;justify-content:space-around;
+  padding:12px 8px;border-bottom:1px solid var(--cream-d);
+  background:var(--cream);
+}
 .spec{
-  display:flex;align-items:center;gap:8px;
-  padding:9px 11px;background:var(--cream);border-radius:5px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  font-family:var(--font-mono);font-size:9.5px;color:var(--ink-60);text-align:center;
+  padding:0 4px;
 }
-.spec i{color:var(--sage);font-size:11px;width:13px;text-align:center}
-.spec span{font-family:var(--font-mono);font-size:10px;color:var(--ink)}
+.spec i{color:var(--brand);font-size:15px}
+.spec strong{color:var(--ink);font-size:10.5px;font-weight:700;display:block;margin-top:2px}
 
-.fleet-foot{
-  display:flex;justify-content:space-between;align-items:center;
-  padding-top:16px;border-top:1px solid var(--cream);
+.fleet-tariff{width:100%;border-collapse:collapse}
+.fleet-tariff thead tr{background:var(--ink)}
+.fleet-tariff thead th{
+  font-family:var(--font-mono);font-size:9px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1.5px;
+  color:rgba(255,255,255,.6);padding:9px 0;text-align:center;
 }
+.fleet-tariff tbody tr{border-bottom:1px solid var(--cream-d)}
+.fleet-tariff tbody tr:last-child{border-bottom:none}
+.fleet-tariff .t-label{
+  font-family:var(--font-mono);font-size:10px;color:var(--ink-60);
+  padding:10px 16px;text-align:left;letter-spacing:.3px;
+}
+.fleet-tariff .t-price{
+  font-family:var(--font-disp);font-size:18px;font-weight:700;
+  color:var(--brand);padding:10px 0;text-align:center;
+}
+.fleet-tariff .t-note{
+  font-family:var(--font-mono);font-size:9px;color:var(--ink-60);
+  padding:10px 12px;text-align:center;
+}
+
+.fleet-book-row{padding:16px 20px 20px}
+.fleet-book{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;background:var(--brand);color:#fff;
+  padding:13px 20px;border-radius:6px;
+  font-family:var(--font-body);font-size:13px;font-weight:700;
+  letter-spacing:.8px;text-transform:uppercase;
+  transition:background .25s,transform .15s;text-decoration:none;
+}
+.fleet-book:hover{background:var(--brand-d);transform:translateY(-1px)}
 .price-from{font-family:var(--font-mono);font-size:9.5px;color:var(--ink-60);letter-spacing:.5px;margin-bottom:2px}
 .price-val{font-family:var(--font-disp);font-size:26px;font-weight:700;color:var(--brand)}
 .price-unit{font-size:13px;font-weight:400;color:var(--ink-60)}
-.fleet-book{
-  display:inline-flex;align-items:center;gap:7px;
-  background:var(--ink);color:#fff;
-  padding:11px 20px;border-radius:5px;
-  font-family:var(--font-body);font-size:11.5px;font-weight:700;
-  letter-spacing:.8px;text-transform:uppercase;
-  transition:background .25s;text-decoration:none;
-}
-.fleet-book:hover{background:var(--brand)}
+
+/* ═══ ABOUT ═══ */ackground:var(--brand)}
 
 /* ═══ ABOUT ═══ */
 .about-sec{background:var(--cream-d)}
@@ -1033,6 +1040,7 @@ body::before{
   .hero-content::after{display:none}
   .about-grid{grid-template-columns:1fr;gap:48px}
   .fleet-grid{grid-template-columns:repeat(2,1fr)}
+  .fleet-tariff .t-note{display:none}
   .pkg-grid{grid-template-columns:repeat(2,1fr)}
   .contact-grid{grid-template-columns:1fr;gap:48px}
   .footer-in{grid-template-columns:1fr 1fr;gap:36px}
@@ -1064,43 +1072,50 @@ body::before{
   .hero-stats{display:none}
 }
 
-/* ═══ LANGUAGE SELECTOR ═══ */
-.lang-sel{
-  position:relative;display:inline-flex;align-items:center;gap:7px;
+
+
+/* ═══ FLOATING LANGUAGE BUTTON (LEFT SIDE) ═══ */
+.lang-float{
+  position:fixed;left:20px;bottom:80px;z-index:998;
 }
-.lang-btn{
-  display:flex;align-items:center;gap:6px;
-  background:rgba(255,255,255,.1);
-  border:1px solid rgba(255,255,255,.2);
-  color:#fff;border-radius:5px;
-  padding:4px 11px;font-family:var(--font-mono);font-size:10.5px;
-  cursor:pointer;transition:background .2s;letter-spacing:.5px;
+.lang-float-btn{
+  width:52px;height:52px;border-radius:50%;
+  background:#fff;border:2px solid var(--sand);
+  box-shadow:var(--shadow);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  cursor:pointer;transition:box-shadow .25s,transform .25s,border-color .25s;
+  font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--ink);
+  line-height:1;
 }
-.lang-btn:hover{background:rgba(255,255,255,.18)}
-.lang-btn i{font-size:9px;transition:transform .25s}
-.lang-btn.open i{transform:rotate(180deg)}
-.lang-drop{
-  position:absolute;top:calc(100% + 8px);right:0;
-  background:#fff;border-radius:8px;
-  box-shadow:0 8px 32px rgba(26,18,10,.18);
-  overflow:hidden;z-index:600;
-  min-width:140px;
-  opacity:0;visibility:hidden;transform:translateY(-6px);
-  transition:opacity .2s,transform .2s,visibility .2s;
+.lang-float-btn:hover{box-shadow:var(--shadow-lg);transform:translateY(-3px);border-color:var(--brand)}
+.lang-float-btn .globe{font-size:20px;line-height:1}
+.lang-float-btn .lang-code{font-size:9px;color:var(--brand);letter-spacing:.5px;margin-top:1px}
+.lang-float-panel{
+  position:absolute;bottom:60px;left:0;
+  background:#fff;border-radius:12px;
+  box-shadow:var(--shadow-lg);
+  overflow:hidden;min-width:160px;
+  opacity:0;visibility:hidden;transform:translateY(10px) scale(.96);
+  transition:opacity .25s,transform .25s,visibility .25s;
+  border:1px solid var(--sand);
 }
-.lang-drop.open{opacity:1;visibility:visible;transform:translateY(0)}
+.lang-float-panel.open{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
 .lang-opt{
-  display:flex;align-items:center;gap:10px;
-  padding:11px 16px;cursor:pointer;
-  font-family:var(--font-body);font-size:13px;color:var(--ink);
+  display:flex;align-items:center;gap:12px;
+  padding:13px 18px;cursor:pointer;
+  font-family:var(--font-body);font-size:13.5px;color:var(--ink);
   transition:background .15s;border-bottom:1px solid var(--cream-d);
 }
 .lang-opt:last-child{border-bottom:none}
 .lang-opt:hover{background:var(--cream-d)}
 .lang-opt.active{background:var(--cream-d);font-weight:700;color:var(--brand)}
-.lang-flag{font-size:18px;line-height:1}
-.lang-name{flex:1}
+.lang-flag{font-size:20px;line-height:1}
+.lang-name{font-weight:600;font-size:13px}
 .lang-native{font-size:11px;color:var(--ink-60);margin-top:1px}
+@media(max-width:640px){
+  .lang-float{left:14px;bottom:90px}
+  .lang-float-btn{width:46px;height:46px}
+}
 
 </style>
 </head>
@@ -1108,6 +1123,28 @@ body::before{
 
 <!-- Skip Navigation (Accessibility) -->
 <a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ═══ FLOATING LANGUAGE BUTTON ═══ -->
+<div class="lang-float" id="langFloat">
+  <div class="lang-float-panel" id="langPanel" role="listbox" aria-label="Choose language">
+    <div class="lang-opt active" role="option" onclick="setLang('en','EN')" data-lang="en">
+      <span class="lang-flag">🇬🇧</span>
+      <div><div class="lang-name">English</div><div class="lang-native">English</div></div>
+    </div>
+    <div class="lang-opt" role="option" onclick="setLang('ta','தமி')" data-lang="ta">
+      <span class="lang-flag">🇮🇳</span>
+      <div><div class="lang-name">Tamil</div><div class="lang-native">தமிழ்</div></div>
+    </div>
+    <div class="lang-opt" role="option" onclick="setLang('hi','हि')" data-lang="hi">
+      <span class="lang-flag">🇮🇳</span>
+      <div><div class="lang-name">Hindi</div><div class="lang-native">हिन्दी</div></div>
+    </div>
+  </div>
+  <button class="lang-float-btn" id="langFloatBtn" onclick="toggleLang()" aria-label="Select language" aria-expanded="false">
+    <span class="globe">🌐</span>
+    <span class="lang-code" id="langLabel">EN</span>
+  </button>
+</div>
 
 <!-- ═══ FLOATING BUTTONS ═══ -->
 <div class="fab-wrap">
@@ -1127,29 +1164,8 @@ body::before{
       <span><i class="fas fa-envelope"></i><a href="mailto:vinoth741995@gmail.com" aria-label="Email VK Travels">vinoth741995@gmail.com</a></span>
       <span><i class="fas fa-clock"></i>24 × 7 Available</span>
     </div>
-    <div style="display:flex;align-items:center;gap:14px;">
-      <span class="topbar-badge">★ 4.9 RATED · 102 REVIEWS</span>
-      <div class="lang-sel" id="langSel" aria-label="Select language">
-      <button class="lang-btn" id="langBtn" onclick="toggleLang()" aria-expanded="false" aria-haspopup="listbox">
-        <span id="langFlag">🇮🇳</span>
-        <span id="langLabel">EN</span>
-        <i class="fas fa-chevron-down" aria-hidden="true"></i>
-      </button>
-      <div class="lang-drop" id="langDrop" role="listbox" aria-label="Choose language">
-        <div class="lang-opt active" role="option" onclick="setLang('en','EN','🇮🇳')" data-lang="en">
-          <span class="lang-flag">🇬🇧</span>
-          <div><div class="lang-name">English</div><div class="lang-native">English</div></div>
-        </div>
-        <div class="lang-opt" role="option" onclick="setLang('ta','தமி','🇮🇳')" data-lang="ta">
-          <span class="lang-flag">🇮🇳</span>
-          <div><div class="lang-name">Tamil</div><div class="lang-native">தமிழ்</div></div>
-        </div>
-        <div class="lang-opt" role="option" onclick="setLang('hi','हिंदी','🇮🇳')" data-lang="hi">
-          <span class="lang-flag">🇮🇳</span>
-          <div><div class="lang-name">Hindi</div><div class="lang-native">हिन्दी</div></div>
-        </div>
-      </div>
-    </div>
+    <div>
+      <span class="topbar-badge">102 GOOGLE REVIEWS</span>
     </div>
   </div>
 </div>
@@ -1212,19 +1228,7 @@ body::before{
         on-time journeys across Tamil Nadu and Kerala. AC cabs, verified drivers,
         transparent pricing. No hidden charges.
       </p>
-      <div class="rating-chip">
-        <div class="stars" aria-label="4.9 out of 5 stars">
-          <i class="fas fa-star" aria-hidden="true"></i>
-          <i class="fas fa-star" aria-hidden="true"></i>
-          <i class="fas fa-star" aria-hidden="true"></i>
-          <i class="fas fa-star" aria-hidden="true"></i>
-          <i class="fas fa-star" aria-hidden="true"></i>
-        </div>
-        <div>
-          <strong>4.9 / 5</strong>
-          <span>102 Google Reviews</span>
-        </div>
-      </div>
+
       <div class="hero-btns">
         <a href="tel:+919894530074" class="btn-primary" aria-label="Call VK Travels to book a cab">
           <i class="fas fa-phone-alt" aria-hidden="true"></i> Call to Book
@@ -1340,11 +1344,7 @@ body::before{
       <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
       <div><strong>Pan South India</strong>TN, Kerala, Andhra & more</div>
     </div>
-    <div class="trust-div" aria-hidden="true"></div>
-    <div class="trust-item">
-      <i class="fas fa-star" aria-hidden="true"></i>
-      <div><strong>4.9★ Google Rating</strong>102 Google Reviews</div>
-    </div>
+
   </div>
 </div>
 
@@ -1366,34 +1366,92 @@ body::before{
       <article class="fleet-card fade-up" itemscope itemtype="https://schema.org/Product">
         <div class="fleet-img-wrap">
           <div class="fleet-tag">SEDAN</div>
-          <div class="fleet-pop">POPULAR</div>
+          <div class="fleet-pop">★ POPULAR</div>
           <img
-            src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?w=600&q=80&auto=format&fit=crop"
-            alt="Maruti Swift Dzire AC sedan cab for outstation from Madurai"
+            src="https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=700&q=85&auto=format&fit=crop"
+            alt="Maruti Swift Dzire AC sedan cab for outstation hire from Madurai"
             class="fleet-car-img"
-            loading="lazy" width="500" height="280"
-            itemprop="image"
+            loading="lazy" width="700" height="420" itemprop="image"
           >
         </div>
         <div class="fleet-body">
-          <h3 class="fleet-name" itemprop="name">Swift Dzire</h3>
+          <div class="fleet-name-row">
+            <h3 class="fleet-name" itemprop="name">Swift Dzire</h3>
+          </div>
           <div class="fleet-sub">MARUTI SUZUKI · AC SEDAN</div>
           <div class="fleet-specs">
-            <div class="spec"><i class="fas fa-users" aria-hidden="true"></i><span>4 Passengers</span></div>
-            <div class="spec"><i class="fas fa-snowflake" aria-hidden="true"></i><span>Full AC</span></div>
-            <div class="spec"><i class="fas fa-suitcase" aria-hidden="true"></i><span>2 Large Bags</span></div>
-            <div class="spec"><i class="fas fa-gas-pump" aria-hidden="true"></i><span>CNG + Petrol</span></div>
+            <div class="spec"><i class="fas fa-users" aria-hidden="true"></i><strong>4+1</strong>Seats</div>
+            <div class="spec"><i class="fas fa-snowflake" aria-hidden="true"></i><strong>Full</strong>AC</div>
+            <div class="spec"><i class="fas fa-suitcase" aria-hidden="true"></i><strong>2</strong>Bags</div>
+            <div class="spec"><i class="fas fa-gas-pump" aria-hidden="true"></i><strong>CNG</strong>Fuel</div>
           </div>
-          <div class="fleet-foot">
-            <div>
-              <div class="price-from">Starting from</div>
-              <div class="price-val" itemprop="offers" itemscope itemtype="https://schema.org/Offer">
-                ₹<span itemprop="price">12</span> <span class="price-unit">/km</span>
-                <meta itemprop="priceCurrency" content="INR">
-              </div>
-            </div>
-            <a href="https://wa.me/919894530074?text=I%20want%20to%20book%20Swift%20Dzire%20from%20Madurai" class="fleet-book" aria-label="Book Swift Dzire cab">
-              Book <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          <table class="fleet-tariff" role="table" aria-label="Swift Dzire pricing">
+            <thead><tr>
+              <th>ROUTE TYPE</th><th>RATE / KM</th><th>DRIVER BATA</th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="t-label">One Way</td>
+                <td class="t-price" itemprop="offers" itemscope itemtype="https://schema.org/Offer">₹12<meta itemprop="price" content="12"><meta itemprop="priceCurrency" content="INR"></td>
+                <td class="t-note">₹400/day</td>
+              </tr>
+              <tr>
+                <td class="t-label">Round Trip</td>
+                <td class="t-price">₹11</td>
+                <td class="t-note">Included</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="fleet-book-row">
+            <a href="https://wa.me/919894530074?text=I%20want%20to%20book%20Swift%20Dzire%20from%20Madurai" class="fleet-book" aria-label="Book Swift Dzire via WhatsApp">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> Book Now
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Toyota Etios -->
+      <article class="fleet-card fade-up" itemscope itemtype="https://schema.org/Product">
+        <div class="fleet-img-wrap">
+          <div class="fleet-tag">SEDAN</div>
+          <img
+            src="https://images.unsplash.com/photo-1590362891991-f776e747a588?w=700&q=85&auto=format&fit=crop"
+            alt="Toyota Etios AC sedan cab for outstation from Madurai"
+            class="fleet-car-img"
+            loading="lazy" width="700" height="420" itemprop="image"
+          >
+        </div>
+        <div class="fleet-body">
+          <div class="fleet-name-row">
+            <h3 class="fleet-name" itemprop="name">Toyota Etios</h3>
+          </div>
+          <div class="fleet-sub">TOYOTA · AC SEDAN</div>
+          <div class="fleet-specs">
+            <div class="spec"><i class="fas fa-users" aria-hidden="true"></i><strong>4+1</strong>Seats</div>
+            <div class="spec"><i class="fas fa-snowflake" aria-hidden="true"></i><strong>Full</strong>AC</div>
+            <div class="spec"><i class="fas fa-suitcase" aria-hidden="true"></i><strong>2</strong>Bags</div>
+            <div class="spec"><i class="fas fa-gas-pump" aria-hidden="true"></i><strong>Petrol</strong>Fuel</div>
+          </div>
+          <table class="fleet-tariff" role="table" aria-label="Toyota Etios pricing">
+            <thead><tr>
+              <th>ROUTE TYPE</th><th>RATE / KM</th><th>DRIVER BATA</th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="t-label">One Way</td>
+                <td class="t-price">₹13</td>
+                <td class="t-note">₹400/day</td>
+              </tr>
+              <tr>
+                <td class="t-label">Round Trip</td>
+                <td class="t-price">₹12</td>
+                <td class="t-note">Included</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="fleet-book-row">
+            <a href="https://wa.me/919894530074?text=I%20want%20to%20book%20Toyota%20Etios%20from%20Madurai" class="fleet-book" aria-label="Book Toyota Etios via WhatsApp">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> Book Now
             </a>
           </div>
         </div>
@@ -1404,29 +1462,90 @@ body::before{
         <div class="fleet-img-wrap">
           <div class="fleet-tag">PREMIUM SUV</div>
           <img
-            src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=600&q=80&auto=format&fit=crop"
+            src="https://images.unsplash.com/photo-1619767886558-efdc259cde1a?w=700&q=85&auto=format&fit=crop"
             alt="Toyota Innova Crysta premium SUV cab hire from Madurai"
             class="fleet-car-img"
-            loading="lazy" width="500" height="280"
-            itemprop="image"
+            loading="lazy" width="700" height="420" itemprop="image"
           >
         </div>
         <div class="fleet-body">
-          <h3 class="fleet-name" itemprop="name">Innova Crysta</h3>
+          <div class="fleet-name-row">
+            <h3 class="fleet-name" itemprop="name">Innova Crysta</h3>
+          </div>
           <div class="fleet-sub">TOYOTA · PREMIUM SUV</div>
           <div class="fleet-specs">
-            <div class="spec"><i class="fas fa-users" aria-hidden="true"></i><span>6 Passengers</span></div>
-            <div class="spec"><i class="fas fa-snowflake" aria-hidden="true"></i><span>Dual AC</span></div>
-            <div class="spec"><i class="fas fa-suitcase" aria-hidden="true"></i><span>4 Large Bags</span></div>
-            <div class="spec"><i class="fas fa-gas-pump" aria-hidden="true"></i><span>Diesel</span></div>
+            <div class="spec"><i class="fas fa-users" aria-hidden="true"></i><strong>6+1</strong>Seats</div>
+            <div class="spec"><i class="fas fa-snowflake" aria-hidden="true"></i><strong>Dual</strong>AC</div>
+            <div class="spec"><i class="fas fa-suitcase" aria-hidden="true"></i><strong>4</strong>Bags</div>
+            <div class="spec"><i class="fas fa-gas-pump" aria-hidden="true"></i><strong>Diesel</strong>Fuel</div>
           </div>
-          <div class="fleet-foot">
-            <div>
-              <div class="price-from">Starting from</div>
-              <div class="price-val">₹17 <span class="price-unit">/km</span></div>
-            </div>
-            <a href="https://wa.me/919894530074?text=I%20want%20to%20book%20Innova%20Crysta%20from%20Madurai" class="fleet-book" aria-label="Book Innova Crysta cab">
-              Book <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          <table class="fleet-tariff" role="table" aria-label="Innova Crysta pricing">
+            <thead><tr>
+              <th>ROUTE TYPE</th><th>RATE / KM</th><th>DRIVER BATA</th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="t-label">One Way</td>
+                <td class="t-price">₹17</td>
+                <td class="t-note">₹500/day</td>
+              </tr>
+              <tr>
+                <td class="t-label">Round Trip</td>
+                <td class="t-price">₹16</td>
+                <td class="t-note">Included</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="fleet-book-row">
+            <a href="https://wa.me/919894530074?text=I%20want%20to%20book%20Innova%20Crysta%20from%20Madurai" class="fleet-book" aria-label="Book Innova Crysta via WhatsApp">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> Book Now
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Innova -->
+      <article class="fleet-card fade-up" itemscope itemtype="https://schema.org/Product">
+        <div class="fleet-img-wrap">
+          <div class="fleet-tag">SUV</div>
+          <img
+            src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=700&q=85&auto=format&fit=crop"
+            alt="Toyota Innova 7-seater SUV cab from Madurai outstation"
+            class="fleet-car-img"
+            loading="lazy" width="700" height="420" itemprop="image"
+          >
+        </div>
+        <div class="fleet-body">
+          <div class="fleet-name-row">
+            <h3 class="fleet-name" itemprop="name">Innova</h3>
+          </div>
+          <div class="fleet-sub">TOYOTA · 7-SEATER SUV</div>
+          <div class="fleet-specs">
+            <div class="spec"><i class="fas fa-users" aria-hidden="true"></i><strong>7+1</strong>Seats</div>
+            <div class="spec"><i class="fas fa-snowflake" aria-hidden="true"></i><strong>Full</strong>AC</div>
+            <div class="spec"><i class="fas fa-suitcase" aria-hidden="true"></i><strong>4</strong>Bags</div>
+            <div class="spec"><i class="fas fa-gas-pump" aria-hidden="true"></i><strong>Diesel</strong>Fuel</div>
+          </div>
+          <table class="fleet-tariff" role="table" aria-label="Innova pricing">
+            <thead><tr>
+              <th>ROUTE TYPE</th><th>RATE / KM</th><th>DRIVER BATA</th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="t-label">One Way</td>
+                <td class="t-price">₹16</td>
+                <td class="t-note">₹500/day</td>
+              </tr>
+              <tr>
+                <td class="t-label">Round Trip</td>
+                <td class="t-price">₹15</td>
+                <td class="t-note">Included</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="fleet-book-row">
+            <a href="https://wa.me/919894530074?text=I%20want%20to%20book%20Innova%20from%20Madurai" class="fleet-book" aria-label="Book Innova via WhatsApp">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> Book Now
             </a>
           </div>
         </div>
@@ -1437,29 +1556,43 @@ body::before{
         <div class="fleet-img-wrap">
           <div class="fleet-tag">GROUP VAN</div>
           <img
-            src="https://images.unsplash.com/photo-1532614338840-ab30cf10ed47?w=600&q=80&auto=format&fit=crop"
-            alt="Force Tempo Traveller 12-seater van for group tours from Madurai"
+            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=85&auto=format&fit=crop"
+            alt="Force Tempo Traveller 12-seater AC van for group tours from Madurai"
             class="fleet-car-img"
-            loading="lazy" width="500" height="280"
-            itemprop="image"
+            loading="lazy" width="700" height="420" itemprop="image"
           >
         </div>
         <div class="fleet-body">
-          <h3 class="fleet-name" itemprop="name">Tempo Traveller</h3>
+          <div class="fleet-name-row">
+            <h3 class="fleet-name" itemprop="name">Tempo Traveller</h3>
+          </div>
           <div class="fleet-sub">FORCE · 12-SEATER VAN</div>
           <div class="fleet-specs">
-            <div class="spec"><i class="fas fa-users" aria-hidden="true"></i><span>12 Passengers</span></div>
-            <div class="spec"><i class="fas fa-snowflake" aria-hidden="true"></i><span>Full AC</span></div>
-            <div class="spec"><i class="fas fa-suitcase" aria-hidden="true"></i><span>Luggage Rack</span></div>
-            <div class="spec"><i class="fas fa-music" aria-hidden="true"></i><span>Music System</span></div>
+            <div class="spec"><i class="fas fa-users" aria-hidden="true"></i><strong>12+1</strong>Seats</div>
+            <div class="spec"><i class="fas fa-snowflake" aria-hidden="true"></i><strong>Full</strong>AC</div>
+            <div class="spec"><i class="fas fa-suitcase" aria-hidden="true"></i><strong>Rack</strong>Luggage</div>
+            <div class="spec"><i class="fas fa-music" aria-hidden="true"></i><strong>Music</strong>System</div>
           </div>
-          <div class="fleet-foot">
-            <div>
-              <div class="price-from">Starting from</div>
-              <div class="price-val">₹22 <span class="price-unit">/km</span></div>
-            </div>
-            <a href="https://wa.me/919894530074?text=I%20want%20to%20book%20Tempo%20Traveller%20from%20Madurai" class="fleet-book" aria-label="Book Tempo Traveller van">
-              Book <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          <table class="fleet-tariff" role="table" aria-label="Tempo Traveller pricing">
+            <thead><tr>
+              <th>ROUTE TYPE</th><th>RATE / KM</th><th>DRIVER BATA</th>
+            </tr></thead>
+            <tbody>
+              <tr>
+                <td class="t-label">One Way</td>
+                <td class="t-price">₹22</td>
+                <td class="t-note">₹600/day</td>
+              </tr>
+              <tr>
+                <td class="t-label">Round Trip</td>
+                <td class="t-price">₹20</td>
+                <td class="t-note">Included</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="fleet-book-row">
+            <a href="https://wa.me/919894530074?text=I%20want%20to%20book%20Tempo%20Traveller%20from%20Madurai" class="fleet-book" aria-label="Book Tempo Traveller via WhatsApp">
+              <i class="fab fa-whatsapp" aria-hidden="true"></i> Book Now
             </a>
           </div>
         </div>
@@ -1627,10 +1760,6 @@ body::before{
             <span class="pkg-tag">Vivekananda Rock</span>
           </div>
           <div class="pkg-foot">
-            <div class="pkg-stars" aria-label="5 star rated, 142 reviews">
-              <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-              <span>(142 reviews)</span>
-            </div>
             <div class="pkg-go">Book <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
           </div>
         </div>
@@ -1650,10 +1779,6 @@ body::before{
             <span class="pkg-tag">Eravikulam</span>
           </div>
           <div class="pkg-foot">
-            <div class="pkg-stars" aria-label="5 star rated, 98 reviews">
-              <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-              <span>(98 reviews)</span>
-            </div>
             <div class="pkg-go">Book <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
           </div>
         </div>
@@ -1673,10 +1798,6 @@ body::before{
             <span class="pkg-tag">Rose Garden</span>
           </div>
           <div class="pkg-foot">
-            <div class="pkg-stars" aria-label="4.5 star rated, 76 reviews">
-              <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star-half-alt" aria-hidden="true"></i>
-              <span>(76 reviews)</span>
-            </div>
             <div class="pkg-go">Book <i class="fas fa-arrow-right" aria-hidden="true"></i></div>
           </div>
         </div>
@@ -1834,9 +1955,6 @@ body::before{
     <div class="review-grid">
 
       <article class="review-card fade-up" itemscope itemtype="https://schema.org/Review">
-        <div class="review-stars" aria-label="5 stars">
-          <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-        </div>
         <p class="review-text" itemprop="reviewBody">
           Vinoth anna drove us from Madurai to Rameshwaram and back. Very safe driver,
           arrived 15 minutes early, cab was spotless. Highly recommend VK Travels for pilgrimage trips.
@@ -1852,9 +1970,6 @@ body::before{
       </article>
 
       <article class="review-card fade-up" itemscope itemtype="https://schema.org/Review">
-        <div class="review-stars" aria-label="5 stars">
-          <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-        </div>
         <p class="review-text" itemprop="reviewBody">
           Booked Innova Crysta for our family of 6 to Munnar. The car was super clean, driver was
           very helpful — stopped wherever we asked. Price was exactly what was quoted. No surprises.
@@ -1870,9 +1985,6 @@ body::before{
       </article>
 
       <article class="review-card fade-up" itemscope itemtype="https://schema.org/Review">
-        <div class="review-stars" aria-label="5 stars">
-          <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-        </div>
         <p class="review-text" itemprop="reviewBody">
           Hired Tempo Traveller for 15 people — a corporate trip from Madurai to Kodaikanal.
           VK Travels handled everything perfectly. Will definitely book again for our next event.
@@ -2234,17 +2346,15 @@ const translations = {
 let currentLang = 'en';
 
 function toggleLang() {
-  const drop = document.getElementById('langDrop');
-  const btn = document.getElementById('langBtn');
-  const isOpen = drop.classList.toggle('open');
-  btn.classList.toggle('open', isOpen);
+  const panel = document.getElementById('langPanel');
+  const btn = document.getElementById('langFloatBtn');
+  const isOpen = panel.classList.toggle('open');
   btn.setAttribute('aria-expanded', isOpen);
 }
 
-function setLang(code, label, flag) {
+function setLang(code, label) {
   currentLang = code;
   document.getElementById('langLabel').textContent = label;
-  document.getElementById('langFlag').textContent = flag;
   
   // Update active state
   document.querySelectorAll('.lang-opt').forEach(opt => {
@@ -2252,9 +2362,8 @@ function setLang(code, label, flag) {
   });
   
   // Close dropdown
-  document.getElementById('langDrop').classList.remove('open');
-  document.getElementById('langBtn').classList.remove('open');
-  document.getElementById('langBtn').setAttribute('aria-expanded', 'false');
+  document.getElementById('langPanel').classList.remove('open');
+  document.getElementById('langFloatBtn').setAttribute('aria-expanded', 'false');
   
   // Apply translations
   const t = translations[code];
@@ -2286,8 +2395,7 @@ function setLang(code, label, flag) {
   const heroP = document.querySelector('.hero-p');
   if (heroP) heroP.textContent = t.hero_p;
   
-  const ratingSpan = document.querySelector('.rating-chip span');
-  if (ratingSpan) ratingSpan.textContent = t.rating_txt;
+  // rating chip removed
   
   // Book strip label
   const bookLabel = document.querySelector('.book-label');
@@ -2344,11 +2452,10 @@ function applySection(id, kicker, heading) {
 
 // Close lang dropdown on outside click
 document.addEventListener('click', (e) => {
-  const sel = document.getElementById('langSel');
+  const sel = document.getElementById('langFloat');
   if (sel && !sel.contains(e.target)) {
-    document.getElementById('langDrop').classList.remove('open');
-    document.getElementById('langBtn').classList.remove('open');
-    document.getElementById('langBtn').setAttribute('aria-expanded','false');
+    document.getElementById('langPanel').classList.remove('open');
+    document.getElementById('langFloatBtn').setAttribute('aria-expanded','false');
   }
 });
 
